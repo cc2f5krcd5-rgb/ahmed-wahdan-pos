@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أحمد وهدان | تطوير أنظمة ومواقع وبناء سيستم المحلات</title>
+    <!-- تضمين Tailwind CSS و FontAwesome للأيقونات -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Cairo', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-950 text-gray-100 min-h-screen">
+
+    <!-- الهيدر / التنقل -->
+    <header class="border-b border-gray-800 bg-gray-950/80 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-black text-blue-500 tracking-wider">W A H D A N</a>
+            <nav class="hidden md:flex space-x-6 space-x-reverse text-sm font-semibold text-gray-300">
+                <a href="#home" class="hover:text-blue-400 transition">الرئيسية</a>
+                <a href="#services" class="hover:text-blue-400 transition">خدماتنا</a>
+                <a href="#pos-system" class="hover:text-blue-400 transition">سيستم المحلات</a>
+                <a href="#why-me" class="hover:text-blue-400 transition">لماذا نحن</a>
+            </nav>
+            <a href="https://wa.me/201000000000" target="_blank" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-bold transition flex items-center gap-2">
+                <i class="fab fa-whatsapp"></i> تواصل معي
+            </a>
+        </div>
+    </header>
+
+    <!-- واجهة البداية (Hero Section) -->
+    <section id="home" class="py-20 px-4 max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-12">
+        <div class="md:w-3/5 text-center md:text-right">
+            <span class="bg-blue-500/10 text-blue-400 text-xs font-extrabold px-3 py-1.5 rounded-full uppercase tracking-wider">مطور برمجيات وأنظمة متكاملة</span>
+            <h1 class="text-4xl md:text-6xl font-extrabold mt-4 leading-tight">
+                ابني موقعك الخاص و <span class="text-blue-500">سيستم إدارة محلاتك</span> بأحدث التقنيات
+            </h1>
+            <p class="text-gray-400 mt-6 text-lg leading-relaxed max-w-xl">
+                مرحباً بك، أنا <strong class="text-white">أحمد وهدان</strong>. أساعدك في تحويل فكرتك إلى واقع وبناء منصات إعلانية وأنظمة كاشير ومبيعات ذكية تضمن لك إدارة عملك بسهولة وسرعة من أي مكان.
+            </p>
+            <div class="mt-8 flex flex-col sm:flex-row justify-center md:justify-start gap-4">
+                <a href="#pos-system" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3.5 rounded-xl font-bold text-center transition">تصفح سيستم المحلات</a>
+                <a href="#services" class="border border-gray-700 hover:border-gray-500 text-gray-300 px-8 py-3.5 rounded-xl font-bold text-center transition">استكشف كافة الخدمات</a>
+            </div>
+        </div>
+        <div class="md:w-2/5 flex justify-center">
+            <!-- الهوية الشخصية وصورة توضيحية -->
+            <div class="relative w-64 h-64 md:w-80 md:h-80 rounded-full border-4 border-blue-500/35 overflow-hidden shadow-2xl shadow-blue-500/10">
+                <div class="absolute inset-0 bg-gradient-to-t from-gray-950 via-transparent to-transparent z-10"></div>
+                <img src="https://avatar.iran.liara.run/public/boy" alt="Ahmed Wahdan" class="w-full h-full object-cover">
+                <div class="absolute bottom-6 left-0 right-0 text-center z-20">
+                    <h3 class="text-xl font-bold">م. أحمد وهدان</h3>
+                    <p class="text-xs text-blue-400 font-semibold mt-1">Full-Stack Software Developer</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الخدمات الأساسية (Services) -->
+    <section id="services" class="py-20 bg-gray-900/40 border-y border-gray-800">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold">الخدمات التي نقدمها بحرفية</h2>
+                <p class="text-gray-400 mt-4">برمجيات مخصصة وحلول تكنولوجية متكاملة تهدف إلى رقمنة وتسهيل عملياتك التجارية.</p>
+            </div>
+            
+            <div class="grid md:grid-size grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- الخدمة الأولى: سيستم المحلات -->
+                <div class="bg-gray-900 border border-gray-800 p-8 rounded-2xl hover:border-blue-500/50 transition group">
+                    <div class="w-12 h-12 bg-blue-500/10 text-blue-500 rounded-xl flex items-center justify-center text-xl font-bold mb-6 group-hover:bg-blue-600 group-hover:text-white transition">
+                        <i class="fas fa-cash-register"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">سيستم المحلات والمبيعات (POS)</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4">برنامج كاشير لإدارة المبيعات، الفواتير، المخازن، والتقارير المالية اليومية والسنوية بدقة فائقة.</p>
+                </div>
+
+                <!-- الخدمة الثانية: منصات الإعلانات والدليل -->
+                <div class="bg-gray-900 border border-gray-800 p-8 rounded-2xl hover:border-blue-500/50 transition group">
+                    <div class="w-12 h-12 bg-purple-500/10 text-purple-400 rounded-xl flex items-center justify-center text-xl font-bold mb-6 group-hover:bg-purple-600 group-hover:text-white transition">
+                        <i class="fas fa-bullhorn"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">مواقع الإعلانات المبوبة</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4">إنشاء منصات إعلانية ضخمة ودليل شامل للمحلات يتيح لهم عرض منتجاتهم وخدماتهم للجمهور.</p>
+                </div>
+
+                <!-- الخدمة الثالثة: تصميم وتطوير المواقع والأنظمة -->
+                <div class="bg-gray-900 border border-gray-800 p-8 rounded-2xl hover:border-blue-500/50 transition group">
+                    <div class="w-12 h-12 bg-emerald-500/10 text-emerald-400 rounded-xl flex items-center justify-center text-xl font-bold mb-6 group-hover:bg-emerald-600 group-hover:text-white transition">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">تطوير المواقع والأنظمة الخاصة</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4">برمجة مواقع مخصصة، لوحات تحكم متقدمة، وربط بوابات الدفع وشبكات الشحن لتلبية احتياجاتك.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم تفاصيل سيستم المحلات (The System) -->
+    <section id="pos-system" class="py-20 px-4 max-w-6xl mx-auto">
+        <div class="flex flex-col lg:flex-row items-center gap-12">
+            <div class="lg:w-1/2">
+                <span class="text-blue-400 font-bold text-sm tracking-wider uppercase">البرنامج الأهم لنشاطك التجاري</span>
+                <h2 class="text-3xl md:text-5xl font-black mt-3 leading-tight">سيستم وهدان الذكي لإدارة المحلات والمبيعات</h2>
+                <p class="text-gray-400 mt-6 leading-relaxed">
+                    نظام سحابي متكامل مصمم خصيصاً لمساعدتك في تتبع وإدارة كل صغيرة وكبيرة في محلك أو شركتك، سواء كنت تدير منفذ بيع واحد أو سلسلة متاجر متعددة.
+                </p>
+                
+                <ul class="mt-8 space-y-4">
+                    <li class="flex items-start gap-3">
+                        <span class="w-6 h-6 rounded-full bg-blue-500/10 text-blue-400 flex items-center justify-center text-xs mt-1 shrink-0"><i class="fas fa-check"></i></span>
+                        <div>
