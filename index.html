@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WAHDAN — أنظمة POS وحلول برمجية متكاملة</title>
+  <style>
+    :root {
+      --bg: #070d19;
+      --surface: #0e1729;
+      --surface-2: #14213b;
+      --surface-3: #1a2b4d;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --accent: #7c3aed;
+      --whatsapp: #16a34a;
+      --whatsapp-hover: #15803d;
+      --success: #34d399;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at top, #101d36 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.65;
+      padding-bottom: 92px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* الهيدر */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(7, 13, 25, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0;
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+      text-decoration: none;
+      color: var(--text);
+      background: var(--surface-2);
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-whatsapp {
+      background: var(--whatsapp);
+      color: #fff;
+    }
+
+    .btn-whatsapp:hover {
+      background: var(--whatsapp-hover);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-2);
+    }
+
+    /* المقدمة */
+    .hero {
+      text-align: center;
+      padding: 36px 0 20px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.15);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      color: #93c5fd;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.65rem, 4.5vw, 2.35rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto;
+      font-size: 0.98rem;
+    }
+
+    /* بطاقات الخدمات */
+    .services {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    @media (min-width: 680px) {
+      .services {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(59, 130, 246, 0.55);
+      background: var(--surface-2);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      background: var(--primary);
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .icon-box.purple {
+      background: var(--accent);
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.14);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.28);
+    }
+
+    .card h2 {
+      font-size: 1.18rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.93rem;
+      margin-bottom: 14px;
+    }
+
+    .card-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #60a5fa;
+    }
+
+    /* الأقسام الموحدة */
+    .section-box {
+      margin-top: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+    }
+
+    .section-box h3 {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
+
+    /* مبدل الأنشطة التفاعلي */
+    .chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .chip {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: #cbd5e1;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .niche-preview {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .niche-preview h4 {
+      font-size: 1.02rem;
+      color: #93c5fd;
+    }
+
+    .niche-preview p {
+      color: #cbd5e1;
+      font-size: 0.92rem;
+    }
+
+    /* مكون الباقات والحاسبة التقديرية */
+    .builder-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .builder-grid {
+        grid-template-columns: 1.2fr 0.8fr;
+      }
+    }
+
+    .checks-group {
+      display: grid;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 0.9rem;
+      color: #e2e8f0;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .summary-box {
+      background: var(--bg);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .estimate-price {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--success);
+    }
+
+    .estimate-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* خطوات العمل */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 600px) {
+      .steps-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .step-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .step-num {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #93c5fd;
+      margin-bottom: 4px;
+    }
+
+    .step-card h4 {
+      font-size: 0.98rem;
+      margin-bottom: 4px;
+    }
+
+    .step-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* الأسئلة الشائعة */
+    .faq-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    details.faq-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    details.faq-item summary {
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    details.faq-item p {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* نموذج الطلب */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 600px) {
+      .form-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .full-row {
+        grid-column: 1 / -1;
+      }
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid var(--primary);
+      border-color: transparent;
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .status-msg {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: var(--success);
+      min-height: 22px;
+    }
+
+    /* سجل الطلبات المحلية */
+    .orders-list {
+      margin-top: 14px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .order-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .order-item strong {
+      color: var(--text);
+    }
+
+    /* صندوق التواصل المباشر */
+    .contact-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .phone-display {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #93c5fd;
+      direction: ltr;
+      text-align: right;
+    }
+
+    /* زر واتساب عائم */
+    .floating-wa {
+      position: fixed;
+      left: 18px;
+      bottom: 18px;
+      z-index: 40;
+      box-shadow: 0 10px 25px rgba(22, 163, 74, 0.35);
+      border-radius: 999px;
+      padding: 12px 18px;
+    }
+
+    /* نافذة التفاصيل (Modal) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 520px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .close-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      width: 36px;
+      height: 36px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .features-list {
+      list-style: none;
+      margin: 14px 0 20px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .features-list li {
+      color: #cbd5e1;
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-bar">
+      <a href="#top" class="brand">WAHDAN</a>
+      <div class="nav-actions">
+        <a href="#packageBuilder" class="btn btn-outline">صمّم باقتك</a>
+        <a id="headerWhatsappLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">واتساب</a>
+        <button type="button" class="btn btn-primary" id="openContactBtn">تواصل معي</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <section class="hero">
+      <div class="pill">حلول برمجية جاهزة للتشغيل الفوري</div>
+      <h1>الخدمات التي نقدمها بحرفية</h1>
+      <p>برمجيات مخصصة وحلول تكنولوجية متكاملة تهدف إلى رقمنة وتسهيل عملياتك التجارية وزيادة مبيعاتك.</p>
+    </section>
+
+    <section class="services" aria-label="الخدمات">
+      <article class="card" data-service="pos">
+        <div>
+          <div class="card-top">
+            <div class="icon-box">🧾</div>
+            <span class="badge">الأكثر طلباً</span>
+          </div>
+          <h2>سيستم المحلات والمبيعات (POS)</h2>
+          <p>برنامج كاشير لإدارة المبيعات، الفواتير، المخازن، والتقارير المالية اليومية والسنوية بدقة فائقة.</p>
+        </div>
+        <span class="card-action">عرض التفاصيل وطلب النظام ←</span>
+      </article>
+
+      <article class="card" data-service="classifieds">
+        <div>
+          <div class="card-top">
+            <div class="icon-box purple">📢</div>
+            <span class="badge">متاح للطلب</span>
+          </div>
+          <h2>مواقع الإعلانات المبوبه</h2>
+          <p>إنشاء منصات إعلانية ضخمة ودليل شامل للمحلات يتيح لهم عرض منتجاتهم وخدماتهم للجمهور.</p>
+        </div>
+        <span class="card-action">عرض التفاصيل وطلب المنصة ←</span>
+      </article>
+    </section>
+
+    <!-- مبدل الأنشطة التفاعلي -->
+    <section class="section-box" id="nichesSection">
+      <h3>اكتشف كيف يخدم النظام نشاطك التجاري</h3>
+      <p class="sub">اختر نوع نشاطك لترى أبرز المزايا العملية المناسبة له وتطبيقها مباشرة في نموذج الطلب.</p>
+
+      <div class="chips-row" role="tablist" aria-label="الأنشطة التجارية">
+        <button type="button" class="chip active" data-niche="supermarket">سوبر ماركت وبقالة</button>
+        <button type="button" class="chip" data-niche="retail">محلات ملابس وأحذية</button>
+        <button type="button" class="chip" data-niche="food">مطاعم وكافيهات</button>
+        <button type="button" class="chip" data-niche="directory">منصة إعلانات ودليل محلات</button>
+      </div>
+
+      <div class="niche-preview" id="nichePreview">
+        <h4 id="nicheTitle">سوبر ماركت وبقالة</h4>
+        <p id="nicheDesc">سرعة في إصدار الفواتير، متابعة أرصدة الأصناف، تنبيهات انخفاض المخزون، وجرد واضح للأرباح اليومية والمصروفات.</p>
+        <div>
+          <button type="button" class="btn btn-primary" id="applyNicheBtn">استخدام هذا النشاط في الطلب</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- مكون الباقة والحاسبة التقديرية -->
+    <section class="section-box" id="packageBuilder">
+      <h3>صمّم باقتك واحسب التقدير الأولي</h3>
+      <p class="sub">حدّد الخدمة وعدد الفروع أو الأجهزة والمزايا الإضافية، ثم أرسل الملخص مباشرة عبر واتساب.</p>
+
+      <div class="builder-grid">
+        <div>
+          <label for="builderService">اختر النظام أو المنصة</label>
+          <select id="builderService">
+            <option value="pos" data-price="3500" data-label="سيستم المحلات والمبيعات (POS)">سيستم المحلات والمبيعات (POS)</option>
+            <option value="classifieds" data-price="5000" data-label="مواقع الإعلانات المبوبه">مواقع الإعلانات المبوبه</option>
+          </select>
+
+          <div style="margin-top: 12px;">
+            <label for="branchCount">عدد الفروع / الأجهزة أو الأقسام الإضافية: <strong id="branchCountLabel">1</strong></label>
+            <input type="range" id="branchCount" min="1" max="10" value="1" />
+          </div>
+
+          <div class="checks-group">
+            <label class="check-item">
+              <input type="checkbox" class="addon-check" data-price="800" data-label="تقارير متقدمة ومزامنة سحابية" checked />
+              <span>تقارير متقدمة ومزامنة سحابية</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="addon-check" data-price="600" data-label="تدريب فريق العمل وضبط البيانات الأولية" />
+              <span>تدريب فريق العمل وضبط البيانات الأولية</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="addon-check" data-price="1000" data-label="تخصيص هوية بصرية وأقسام إضافية" />
+              <span>تخصيص هوية بصرية وأقسام إضافية</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="summary-box">
+          <div>
+            <div style="font-size: 0.85rem; color: var(--muted);">ملخص الباقة المختارة</div>
+            <div id="builderSummaryText" style="font-weight: 700; margin: 6px 0 10px; font-size: 0.95rem;">
+              سيستم المحلات والمبيعات (POS) — 1 فرع/جهاز
+            </div>
+            <div class="estimate-price" id="estimatedTotal">4,300 ج.م تقريباً</div>
+            <div class="estimate-note">تقدير استرشادي قابل للتعديل حسب تفاصيل مشروعك النهائية.</div>
+          </div>
+
+          <button type="button" class="btn btn-whatsapp" id="sendBuilderToOrderBtn">إرسال الباقة إلى نموذج الطلب</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- خطوات العمل -->
+    <section class="section-box" id="howItWorks">
+      <h3>كيف نبدأ العمل معك؟</h3>
+      <p class="sub">خطوات واضحة وسريعة من أول تواصل حتى استلام النظام وتشغيله.</p>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <span class="step-num">الخطوة 01</span>
+          <h4>تحديد الخدمة والنشاط</h4>
+          <p>تختار نظام POS أو منصة إعلانات مبوبة وتحدد تفاصيل نشاطك وعدد الفروع.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">الخطوة 02</span>
+          <h4>التواصل المباشر عبر واتساب</h4>
+          <p>يتم إرسال تفاصيل طلبك مباشرة إلى واتساب لمناقشة المتطلبات والاتفاق النهائي.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">الخطوة 03</span>
+          <h4>التجهيز والضبط</h4>
+          <p>نجهّز الواجهة والأقسام والتقارير بما يتناسب مع طبيعة عملك اليومي.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">الخطوة 04</span>
+          <h4>التشغيل والمتابعة</h4>
+          <p>تبدأ العمل فعلياً مع متابعة ودعم لمساعدتك في تشغيل النظام بسلاسة.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- نموذج الطلب -->
+    <section class="section-box" id="orderSection">
+      <h3>طلب خدمة أو استفسار مباشر</h3>
+      <p class="sub">املأ البيانات واضغط «إرسال الطلب على واتساب» ليصلك الطلب مباشرة، أو انسخ نص الرسالة.</p>
+
+      <form id="orderForm" class="form-grid">
+        <div>
+          <label for="clientName">الاسم</label>
+          <input type="text" id="clientName" placeholder="اكتب اسمك" required />
+        </div>
+
+        <div>
+          <label for="clientPhone">رقم هاتف العميل (اختياري)</label>
+          <input type="tel" id="clientPhone" placeholder="مثال: 010xxxxxxxx" />
+        </div>
+
+        <div>
+          <label for="serviceSelect">الخدمة المطلوبة</label>
+          <select id="serviceSelect">
+            <option value="سيستم المحلات والمبيعات (POS)">سيستم المحلات والمبيعات (POS)</option>
+            <option value="مواقع الإعلانات المبوبه">مواقع الإعلانات المبوبه</option>
+            <option value="تطبيق أو موقع مخصص">تطبيق أو موقع مخصص</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="businessType">نوع النشاط التجاري</label>
+          <input type="text" id="businessType" placeholder="مثال: سوبر ماركت، محل ملابس، جزارة..." />
+        </div>
+
+        <div class="full-row">
+          <label for="clientNotes">تفاصيل إضافية</label>
+          <textarea id="clientNotes" rows="3" placeholder="اكتب أي تفاصيل أو متطلبات إضافية..."></textarea>
+        </div>
+
+        <div class="full-row actions-row">
+          <button type="submit" class="btn btn-whatsapp">إرسال الطلب على واتساب</button>
+          <button type="button" class="btn btn-primary" id="saveLocalBtn">حفظ في سجل الصفحة</button>
+          <button type="button" class="btn btn-outline" id="copySummaryBtn">نسخ نص الطلب</button>
+        </div>
+      </form>
+
+      <div class="status-msg" id="statusMsg" role="status"></div>
+
+      <div id="savedOrdersWrapper" style="display: none; margin-top: 16px;">
+        <h4 style="font-size: 0.98rem; margin-bottom: 6px;">الطلبات المسجلة على هذا الجهاز:</h4>
+        <div class="orders-list" id="ordersList"></div>
+      </div>
+    </section>
+
+    <!-- الأسئلة الشائعة -->
+    <section class="section-box" id="faqSection">
+      <h3>أسئلة شائعة</h3>
+      <p class="sub">إجابات سريعة على أكثر الأسئلة التي يطرحها أصحاب المحلات والعملاء.</p>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>هل يمكن تخصيص النظام حسب طبيعة محلي أو مشروعي؟</summary>
+          <p>نعم، يتم ضبط الأقسام والتفاصيل والتقارير بما يلائم نشاطك التجاري وحجم عملياتك اليومية.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>كيف يتم إرسال الطلب والتواصل معك؟</summary>
+          <p>يمكنك إرسال تفاصيل طلبك مباشرة عبر زر واتساب أو الاتصال الهاتفي أو نسخ الرقم والتواصل في أي وقت.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>هل يمكن تجربة أو معاينة الفكرة قبل التنفيذ الكامل؟</summary>
+          <p>بالتأكيد، بعد إرسال طلبك نتواصل معك لمناقشة التفاصيل وتوضيح آلية العمل والخطوات المناسبة لك.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- التواصل المباشر -->
+    <section class="section-box contact-card" id="directContact">
+      <h3>التواصل المباشر مع WAHDAN</h3>
+      <p class="sub" style="margin-bottom: 0;">تواصل معي مباشرة عبر واتساب أو الهاتف أو انسخ الرقم بنقرة واحدة.</p>
+      <div class="phone-display" id="displayPhoneText">+20 101 358 0137</div>
+      <div class="actions-row">
+        <a id="directWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">فتح محادثة واتساب</a>
+        <a id="directCallBtn" href="#" class="btn btn-primary">اتصال هاتفي</a>
+        <button type="button" class="btn btn-outline" id="copyPhoneBtn">نسخ الرقم</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- زر واتساب عائم -->
+  <a id="floatingWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp floating-wa">
+    واتساب مباشر
+  </a>
+
+  <!-- نافذة تفاصيل الخدمة -->
+  <div class="modal-backdrop" id="serviceModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h3 id="modalTitle">تفاصيل الخدمة</h3>
+        <button type="button" class="close-btn" id="closeModalBtn" aria-label="إغلاق">✕</button>
+      </div>
+      <p id="modalDesc" style="color: var(--muted);"></p>
+      <ul class="features-list" id="modalFeatures"></ul>
+      <div class="actions-row">
+        <button type="button" class="btn btn-primary" id="selectServiceBtn">اطلب هذه الخدمة الآن</button>
+        <button type="button" class="btn btn-outline" id="modalCloseSecondary">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const OWNER_WHATSAPP_NUMBER = "201013580137";
+
+    const servicesData = {
+      pos: {
+        title: "سيستم المحلات والمبيعات (POS)",
+        desc: "نظام متكامل لإدارة نقطة البيع، المخزون، العملاء، والتقارير اليومية والشهرية والسنوية بسهولة وسرعة.",
+        features: [
+          "• إصدار الفواتير ومتابعة المبيعات والمرتجعات.",
+          "• تنبيهات المخزون وإدارة الأصناف والأسعار.",
+          "• تقارير مالية وأرباح يومية وسنوية واضحة."
+        ]
+      },
+      classifieds: {
+        title: "مواقع الإعلانات المبوبه",
+        desc: "منصة ويب متكاملة لعرض الإعلانات وتصنيف الأقسام ودليل المحلات التجارية والخدمات.",
+        features: [
+          "• أقسام وبحث وتصفية سهلة للإعلانات والمنتجات.",
+          "• صفحات ودليل للمحلات لعرض خدماتهم للجمهور.",
+          "• واجهة متجاوبة تعمل بسلاسة على الهاتف والكمبيوتر."
+        ]
+      }
+    };
+
+    const nichesData = {
+      supermarket: {
+        title: "سوبر ماركت وبقالة",
+        desc: "سرعة في إصدار الفواتير، متابعة أرصدة الأصناف، تنبيهات انخفاض المخزون، وجرد واضح للأرباح اليومية والمصروفات.",
+        businessLabel: "سوبر ماركت وبقالة",
+        serviceValue: "سيستم المحلات والمبيعات (POS)"
+      },
+      retail: {
+        title: "محلات ملابس وأحذية",
+        desc: "تنظيم الموديلات والمقاسات والألوان، متابعة حركة البيع والمرتجعات، ومعرفة الأصناف الأكثر مبيعاً بسهولة.",
+        businessLabel: "محلات ملابس وأحذية",
+        serviceValue: "سيستم المحلات والمبيعات (POS)"
+      },
+      food: {
+        title: "مطاعم وكافيهات",
+        desc: "تسريع طلبات العملاء، متابعة المبيعات اليومية، وضبط تكلفة الخامات والمخزون بدقة.",
+        businessLabel: "مطاعم وكافيهات",
+        serviceValue: "سيستم المحلات والمبيعات (POS)"
+      },
+      directory: {
+        title: "منصة إعلانات ودليل محلات",
+        desc: "بناء منصة تفاعلية تجمع الإعلانات وتصنيفات الأقسام ودليل المحلات والخدمات في مكان منظم وسهل التصفح.",
+        businessLabel: "منصة إعلانات ودليل محلات",
+        serviceValue: "مواقع الإعلانات المبوبه"
+      }
+    };
+
+    const modal = document.getElementById("serviceModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalDesc = document.getElementById("modalDesc");
+    const modalFeatures = document.getElementById("modalFeatures");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const modalCloseSecondary = document.getElementById("modalCloseSecondary");
+    const selectServiceBtn = document.getElementById("selectServiceBtn");
+    const serviceSelect = document.getElementById("serviceSelect");
+    const orderForm = document.getElementById("orderForm");
+    const statusMsg = document.getElementById("statusMsg");
+    const copySummaryBtn = document.getElementById("copySummaryBtn");
+    const saveLocalBtn = document.getElementById("saveLocalBtn");
+    const openContactBtn = document.getElementById("openContactBtn");
+    const ordersList = document.getElementById("ordersList");
+    const savedOrdersWrapper = document.getElementById("savedOrdersWrapper");
+
+    const headerWhatsappLink = document.getElementById("headerWhatsappLink");
+    const directWhatsappBtn = document.getElementById("directWhatsappBtn");
+    const floatingWhatsappBtn = document.getElementById("floatingWhatsappBtn");
+    const directCallBtn = document.getElementById("directCallBtn");
+    const displayPhoneText = document.getElementById("displayPhoneText");
+    const copyPhoneBtn = document.getElementById("copyPhoneBtn");
+
+    const nicheTitle = document.getElementById("nicheTitle");
+    const nicheDesc = document.getElementById("nicheDesc");
+    const applyNicheBtn = document.getElementById("applyNicheBtn");
+
+    const builderService = document.getElementById("builderService");
+    const branchCount = document.getElementById("branchCount");
+    const branchCountLabel = document.getElementById("branchCountLabel");
+    const builderSummaryText = document.getElementById("builderSummaryText");
+    const estimatedTotal = document.getElementById("estimatedTotal");
+    const sendBuilderToOrderBtn = document.getElementById("sendBuilderToOrderBtn");
+
+    let activeServiceKey = "pos";
+    let activeNicheKey = "supermarket";
+
+    function buildWhatsappUrl(messageText) {
+      const encoded = encodeURIComponent(messageText);
+      return `https://wa.me/${OWNER_WHATSAPP_NUMBER}?text=${encoded}`;
+    }
+
+    function setupContactLinks() {
+      const defaultMsg = "مرحبًا WAHDAN، أرغب في الاستفسار عن الخدمات والأنظمة المتاحة.";
+      const waUrl = buildWhatsappUrl(defaultMsg);
+      headerWhatsappLink.href = waUrl;
+      directWhatsappBtn.href = waUrl;
+      floatingWhatsappBtn.href = waUrl;
+      directCallBtn.href = `tel:+${OWNER_WHATSAPP_NUMBER}`;
+      displayPhoneText.textContent = `+${OWNER_WHATSAPP_NUMBER}`;
+    }
+
+    function openServiceModal(key) {
+      const item = servicesData[key];
+      if (!item) return;
+      activeServiceKey = key;
+      modalTitle.textContent = item.title;
+      modalDesc.textContent = item.desc;
+      modalFeatures.innerHTML = item.features.map((f) => `<li>${f}</li>`).join("");
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+    }
+
+    function closeServiceModal() {
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+    }
+
+    document.querySelectorAll(".card[data-service]").forEach((card) => {
+      card.addEventListener("click", () => {
+        openServiceModal(card.getAttribute("data-service"));
+      });
+    });
+
+    closeModalBtn.addEventListener("click", closeServiceModal);
+    modalCloseSecondary.addEventListener("click", closeServiceModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeServiceModal();
+    });
+
+    selectServiceBtn.addEventListener("click", () => {
+      if (activeServiceKey === "pos") {
+        serviceSelect.value = "سيستم المحلات والمبيعات (POS)";
+      } else if (activeServiceKey === "classifieds") {
+        serviceSelect.value = "مواقع الإعلانات المبوبه";
+      }
+      closeServiceModal();
+      document.getElementById("orderSection").scrollIntoView({ behavior: "smooth" });
+      document.getElementById("clientName").focus();
+    });
+
+    openContactBtn.addEventListener("click", () => {
+      document.getElementById("directContact").scrollIntoView({ behavior: "smooth" });
+    });
+
+    /* تفاعل مبدل الأنشطة */
+    document.querySelectorAll(".chip[data-niche]").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll(".chip[data-niche]").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        activeNicheKey = chip.getAttribute("data-niche");
+        const info = nichesData[activeNicheKey];
+        if (info) {
+          nicheTitle.textContent = info.title;
+          nicheDesc.textContent = info.desc;
+        }
+      });
+    });
+
+    applyNicheBtn.addEventListener("click", () => {
+      const info = nichesData[activeNicheKey];
+      if (!info) return;
+      document.getElementById("businessType").value = info.businessLabel;
+      serviceSelect.value = info.serviceValue;
+      statusMsg.textContent = `تم اختيار نشاط «${info.businessLabel}» والخدمة المناسبة في النموذج.`;
+      document.getElementById("orderSection").scrollIntoView({ behavior: "smooth" });
+    });
+
+    /* تفاعل مكون الباقة والحاسبة التقديرية */
+    function updateBuilderEstimate() {
+      const selectedOption = builderService.options[builderService.selectedIndex];
+      const basePrice = Number(selectedOption.getAttribute("data-price")) || 0;
+      const serviceLabel = selectedOption.getAttribute("data-label");
+      const count = Number(branchCount.value) || 1;
+      branchCountLabel.textContent = String(count);
+
+      const extraUnitsPrice = (count - 1) * 900;
+      let addonsPrice = 0;
+      const selectedAddons = [];
+
+      document.querySelectorAll(".addon-check:checked").forEach((chk) => {
+        addonsPrice += Number(chk.getAttribute("data-price")) || 0;
+        selectedAddons.push(chk.getAttribute("data-label"));
+      });
+
+      const total = basePrice + extraUnitsPrice + addonsPrice;
+      const addonsText = selectedAddons.length ? ` + (${selectedAddons.join("، ")})` : "";
+      builderSummaryText.textContent = `${serviceLabel} — عدد: ${count}${addonsText}`;
+      estimatedTotal.textContent = `${total.toLocaleString("en-US")} ج.م تقريباً`;
+
+      return {
+        serviceLabel,
+        count,
+        selectedAddons,
+        total
+      };
+    }
+
+    builderService.addEventListener("change", updateBuilderEstimate);
+    branchCount.addEventListener("input", updateBuilderEstimate);
+    document.querySelectorAll(".addon-check").forEach((chk) => {
+      chk.addEventListener("change", updateBuilderEstimate);
+    });
+
+    sendBuilderToOrderBtn.addEventListener("click", () => {
+      const summary = updateBuilderEstimate();
+      serviceSelect.value = summary.serviceLabel;
+      const addonsLine = summary.selectedAddons.length
+        ? `المزايا المختارة: ${summary.selectedAddons.join("، ")}`
+        : "بدون مزايا إضافية محددة";
+      document.getElementById("clientNotes").value =
+        `العدد المطلوب: ${summary.count} | ${addonsLine} | التقدير الأولي: ${summary.total.toLocaleString("en-US")} ج.م`;
+      statusMsg.textContent = "تم نقل تفاصيل الباقة المختارة إلى نموذج الطلب.";
+      document.getElementById("orderSection").scrollIntoView({ behavior: "smooth" });
+      document.getElementById("clientName").focus();
+    });
+
+    function getOrderData() {
+      const name = document.getElementById("clientName").value.trim() || "غير محدد";
+      const phone = document.getElementById("clientPhone").value.trim() || "غير مرفق";
+      const service = serviceSelect.value;
+      const business = document.getElementById("businessType").value.trim() || "غير محدد";
+      const notes = document.getElementById("clientNotes").value.trim() || "لا توجد ملاحظات إضافية";
+      const text =
+        `مرحبًا WAHDAN، أرغب في طلب خدمة: ${service}\n` +
+        `الاسم: ${name}\n` +
+        `هاتف العميل: ${phone}\n` +
+        `النشاط التجاري: ${business}\n` +
+        `التفاصيل: ${notes}`;
+      return { name, phone, service, business, notes, text };
+    }
+
+    function renderSavedOrders() {
+      const raw = localStorage.getItem("wahdan_orders_v1");
+      const list = raw ? JSON.parse(raw) : [];
+      if (!list.length) {
+        savedOrdersWrapper.style.display = "none";
+        return;
+      }
+      savedOrdersWrapper.style.display = "block";
+      ordersList.innerHTML = list
+        .map(
+          (item) => `
+          <div class="order-item">
+            <div><strong>${item.name}</strong> — ${item.service}</div>
+            <div>النشاط: ${item.business} | الهاتف: ${item.phone}</div>
+            <div>${item.notes}</div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    saveLocalBtn.addEventListener("click", () => {
+      const data = getOrderData();
+      const raw = localStorage.getItem("wahdan_orders_v1");
+      const list = raw ? JSON.parse(raw) : [];
+      list.unshift({
+        name: data.name,
+        phone: data.phone,
+        service: data.service,
+        business: data.business,
+        notes: data.notes
+      });
+      localStorage.setItem("wahdan_orders_v1", JSON.stringify(list.slice(0, 10)));
+      renderSavedOrders();
+      statusMsg.textContent = "تم حفظ الطلب في سجل هذا المتصفح.";
+    });
+
+    orderForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const data = getOrderData();
+      const url = buildWhatsappUrl(data.text);
+      statusMsg.textContent = "جاري فتح واتساب لإرسال طلبك...";
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+
+    copySummaryBtn.addEventListener("click", async () => {
+      const data = getOrderData();
+      try {
+        await navigator.clipboard.writeText(data.text);
+        statusMsg.textContent = "تم نسخ نص الطلب إلى الحافظة.";
+      } catch {
+        statusMsg.textContent = data.text;
+      }
+    });
+
+    copyPhoneBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(`+${OWNER_WHATSAPP_NUMBER}`);
+        statusMsg.textContent = `تم نسخ الرقم +${OWNER_WHATSAPP_NUMBER}`;
+      } catch {
+        statusMsg.textContent = `+${OWNER_WHATSAPP_NUMBER}`;
+      }
+    });
+
+    setupContactLinks();
+    updateBuilderEstimate();
+    renderSavedOrders();
+  </script>
+</body>
+</html>
